@@ -20,11 +20,10 @@ void EnemyManager::Init()
     ChargeEnemy* chargeEnemy = new ChargeEnemy();
     chargeEnemy->Init(VGet(0, 0, 80));
     chargeEnemies.push_back(chargeEnemy);
-    */
 
     FlyEnemy* flyEnemy = new FlyEnemy();
     flyEnemy->Init(VGet(0, 15, 120));
-    flyEnemies.push_back(flyEnemy);
+    flyEnemies.push_back(flyEnemy);*/
 }
 
 // アニメーション更新したり距離計算したり色々

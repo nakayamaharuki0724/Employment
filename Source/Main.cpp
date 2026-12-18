@@ -1,11 +1,11 @@
+
 #include "DxLib.h"
 #include "Player/Player.h"
 #include "Camera/Camera.h"
 #include "Map/Map.h"
 #include "Enemy/EnemyManager.h"
-#include "Gimmick/JumpPad.h"
 #include "Player/CollisionManager.h"
-#include "Gimmick/Cannon.h"
+#include "Gimmick/GimmickManager.h"
 
 #define SCREEN_WIDTH 1600
 #define SCREEN_HEIGHT 900
@@ -40,14 +40,8 @@ int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance, _
     CollisionManager collisionManager;
     collisionManager.Init();
 
-    JumpPad groundPad;
-    groundPad.Init(VGet(0, 0, 20), VGet(0, 1, 0), &collisionManager);
-
-    JumpPad wallPad;
-    wallPad.Init(VGet(10, 0, 30), VGet(-1, 0, 0), &collisionManager);
-
-    Cannon cannon;
-    cannon.Init(VGet(20, 3, 20), VGet(8, 8, 8), VGet(0, 1, 1), 20.0f);
+    GimmickManager gimmickManager;
+    gimmickManager.Init(&collisionManager);
 
     while (ProcessMessage() >= 0)
     {
@@ -58,11 +52,8 @@ int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance, _
 
         player.Update(camera.GetYaw(), &map);
 
-        groundPad.Update(&player);
-        wallPad.Update(&player);
-        cannon.Update(&player);
+        gimmickManager.Update(&player, &camera);
 
-        camera.Update(player.GetPos());
         map.Update();
 
         enemyManager.Update(
@@ -76,19 +67,14 @@ int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance, _
         );
 
         map.Draw();
-        groundPad.Draw();
-        wallPad.Draw();
-        cannon.Draw();
+        gimmickManager.Draw();
         enemyManager.Draw();
         player.Draw();
 
         ScreenFlip();
     }
 
-    groundPad.Release();
-    wallPad.Release();
-    cannon.Release();
-
+    gimmickManager.Release();
     enemyManager.Release();
     map.Release();
 

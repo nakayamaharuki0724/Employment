@@ -1,6 +1,5 @@
 #pragma once
 #include "DxLib.h"
-#include "../Terrain/TerrainSurface.h"
 
 class Map
 {
@@ -12,9 +11,4 @@ public:
 
     bool GetGroundHeight(VECTOR pos, float& groundY);
     void ResolveWallCollision(VECTOR& pos, VECTOR oldPos);
-
-    const TerrainSurface& GetTerrainSurface() const;
-
-private:
-    TerrainSurface terrainSurface;
 };

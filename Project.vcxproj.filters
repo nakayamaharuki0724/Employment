@@ -22,9 +22,6 @@
     <Filter Include="Source\Gimmick">
       <UniqueIdentifier>{d52d85b3-ae4c-4474-b1c2-fd7939056e4f}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Source\Terrain">
-      <UniqueIdentifier>{945d0962-39e6-4f2c-8528-e18ca7f4665f}</UniqueIdentifier>
-    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Source\Player\Player.cpp">
@@ -75,11 +72,11 @@
     <ClCompile Include="Source\Gimmick\Cannon.cpp">
       <Filter>Source\Gimmick</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Terrain\TerrainSurface.cpp">
-      <Filter>Source\Terrain</Filter>
+    <ClCompile Include="Source\Gimmick\shuttleLoop.cpp">
+      <Filter>Source\Gimmick</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Player\SurfaceMovement.cpp">
-      <Filter>Source\Player</Filter>
+    <ClCompile Include="Source\Gimmick\GimmickManager.cpp">
+      <Filter>Source\Gimmick</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -128,11 +125,11 @@
     <ClInclude Include="Source\Gimmick\Cannon.h">
       <Filter>Source\Gimmick</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Terrain\TerrainSurface.h">
-      <Filter>Source\Terrain</Filter>
+    <ClInclude Include="Source\Gimmick\shuttleLoop.h">
+      <Filter>Source\Gimmick</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Player\SurfaceMovement.h">
-      <Filter>Source\Player</Filter>
+    <ClInclude Include="Source\Gimmick\GimmickManager.h">
+      <Filter>Source\Gimmick</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

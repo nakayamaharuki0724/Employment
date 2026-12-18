@@ -78,7 +78,7 @@ void JumpPad::Update(Player* player)
 
                 // ’…’n‚³‚¹‚½‚ ‚Æ”­ŽË‚·‚é
                 player->LandOnGimmick(result.groundY);
-                player->LaunchFromGimmick(VGet(0, 1, 0), launchPower);
+                player->LaunchFromGimmick(VGet(0, -1, 0), launchPower);
             }
         }
     }

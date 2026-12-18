@@ -1,4 +1,3 @@
-
 #include "CollisionManager.h"
 #include <math.h>
 
@@ -37,11 +36,7 @@ int CollisionManager::AddSphere(VECTOR center, float radius)
     return static_cast<int>(spheres.size()) - 1;
 }
 
-CollisionManager::LandingResult CollisionManager::CheckLanding(
-    VECTOR previousPos,
-    VECTOR currentPos,
-    float playerRadius
-) const
+CollisionManager::LandingResult CollisionManager::CheckLanding(VECTOR previousPos, VECTOR currentPos, float playerRadius) const
 {
     LandingResult result;
     result.hit = false;

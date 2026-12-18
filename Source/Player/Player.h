@@ -1,6 +1,5 @@
 #pragma once
 #include "DxLib.h"
-#include "SurfaceMovement.h"
 
 class Map;
 
@@ -10,7 +9,7 @@ public:
     void Init();
     void Update(float cameraYaw, Map* map);
     void Draw();
-
+ 
     VECTOR GetPos() const;
 
     VECTOR GetPreviousPos() const
@@ -41,7 +40,6 @@ public:
 
     void ApplyKnockback(VECTOR direction, float power);
     void LaunchFromGimmick(VECTOR direction, float power);
-
     void LandOnGimmick(float height);
 
     bool GetIsKnockedBack() const
@@ -63,11 +61,16 @@ public:
     {
         return shockwavePos;
     }
+    
+    void EnterShuttleLoop(VECTOR center, float direction);
+    void ExitShuttleLoop();
+    bool GetIsInShuttleLoop() const { return isInShuttleLoop; }
 
 private:
     VECTOR pos;
     VECTOR previousPos;
     VECTOR velocity;
+    VECTOR airVelocity;
 
     float speed;
     float speedGauge;
@@ -98,8 +101,16 @@ private:
     int currentAnimNo;
     float animTime;
 
-    SurfaceMovement surfaceMovement;
-
     void ChangeAnim(int animNo);
     void UpdateKnockback(Map* map);
+
+	// シャトルループ関連の変数
+    bool isInShuttleLoop;
+    float shuttleLoopProgress;
+    VECTOR shuttleLoopCenter;
+    float shuttleLoopDirection;
+    float shuttleLoopRadius;
+    float shuttleLoopStartAngle;
+
+    void UpdateShuttleLoop();
 };

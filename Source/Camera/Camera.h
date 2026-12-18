@@ -1,11 +1,16 @@
 #pragma once
 #include "DxLib.h"
 
-class Camera {
+class Camera
+{
 public:
     void Init();
     void Update(VECTOR targetPos);
+
+    void UpdateShuttleLoop(VECTOR targetPos, VECTOR loopCenter);
+
     float GetYaw() const { return yaw; }
+
 private:
     VECTOR pos;
     VECTOR target;

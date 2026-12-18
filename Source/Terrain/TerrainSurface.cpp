@@ -62,6 +62,7 @@ int TerrainSurface::AddTriangle(VECTOR a, VECTOR b, VECTOR c, bool twoSided)
     triangle.b = b;
     triangle.c = c;
     triangle.twoSided = twoSided;
+    triangle.normal = Normalize(Cross(Sub(b, a), Sub(c, a)));
 
     triangles.push_back(triangle);
 
@@ -138,18 +139,11 @@ bool TerrainSurface::Raycast(VECTOR origin, VECTOR direction, float maxDistance,
             continue;
         }
 
-        VECTOR normal = Normalize(Cross(edge1, edge2));
-
-        if (Dot(normal, direction) > 0.0f)
-        {
-            normal = Scale(normal, -1.0f);
-        }
-
         closestDistance = distance;
 
         result.hit = true;
         result.point = Add(origin, Scale(direction, distance));
-        result.normal = normal;
+        result.normal = triangle.normal;
         result.distance = distance;
         result.triangleIndex = i;
     }
@@ -160,4 +154,14 @@ bool TerrainSurface::Raycast(VECTOR origin, VECTOR direction, float maxDistance,
 int TerrainSurface::GetTriangleCount() const
 {
     return static_cast<int>(triangles.size());
+}
+
+const TerrainSurface::Triangle* TerrainSurface::GetTriangle(int index) const
+{
+    if (index < 0 || index >= static_cast<int>(triangles.size()))
+    {
+        return nullptr;
+    }
+
+    return &triangles[index];
 }
